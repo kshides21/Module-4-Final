@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="index.js"></script>
+    <script defer src="scientists.js"></script>
+    <script
+      src="https://kit.fontawesome.com/9ce59d4833.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <section id="landing">
+      <nav>
+        <div class="flex">
+          <div class="container__img-house">
+            <figure class="img__wrapper--sports">
+              <img src="" alt="" class="sports__img" />
+            </figure>
+            <div class="container nav__container">
+              <img
+                class="nav__logo nav__logo--clear"
+                src="assets/logo.jpg"
+                alt=""
+              />
+              <ul class="nav__links">
+                <li>
+                  <a
+                    href="http://127.0.0.1:5500/index.html#features"
+                    class="nav__link--search nav__link link__hover-effect link__hover-effect--white"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href=""
+                    class="nav__link--search nav__link link__hover-effect link__hover-effect--white"
+                    >Search Nobel Prizes</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href=""
+                    class="nav__link--search--contact nav__link nav__link--contact"
+                    onclick="notAFeature()"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+              <button class="btn__menu" onclick="openMenu()">
+                <i class="clicker fas fa-bars btn__menu--search"></i>
+              </button>
+              <div class="menu__backdrop">
+                <button
+                  class="btn__menu btn__menu--close"
+                  onclick="closeMenu()"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+                <ul class="menu__links">
+                  <li class="menu__list">
+                    <a href="http://127.0.0.1:5500/index.html#features" class="menu__link" onclick="closeMenu()"
+                      >Home</a
+                    >
+                  </li>
+                  <li class="menu__list">
+                    <a href="#features" class="menu__link" onclick="closeMenu()"
+                      >Search</a
+                    >
+                  </li>
+                  <li class="menu__list">
+                    <a
+                      class="menu__link no-cursor clicker"
+                      onclick="closeMenu()"
+                      >Contact</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="header__description">
+            <h2 class="section__sub-title title__search">
+              Browse our data
+            </h2>
+            <div class="input__wrapper input__wrapper--search">
+              <input
+                type="text"
+                id="search-input"
+                class="input__text input__text--search"
+                placeholder="Search by name, award year, or subject"
+                onchange="onSearch()"
+              />
+
+              <a href="#features">
+                <button class="btn clicker btn__wrapper">
+                  <div class="search__wrapper">
+                    <button id="search-btn" onchange="onSearch()">
+                    <i
+                      class="fa-solid fa-magnifying-glass btn__search--inside"
+                    ></i>
+                    </button>
+                  </div>
+                  <div class="search__wrapper">
+                    <button id="search-btn">
+                    <i
+                      id="search__loading--spinner--search" class="fa-solid fa-spinner search__loading--spinner--search btn__search--inside"
+                    ></i>
+                    </button>
+                  </div>
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <header>
+        <div class="container">
+          <div class="row row__search-results">
+            <div class="body__header--wrapper">
+                <h2 class="section__sub-title section__search">Search Results:</h2>
+                <div class="toggle__wrapper">
+                    <div class="display__option--btn">
+                        <button class="top__six" onclick="onSearchSix()">Top Six Results</button>
+                    </div>
+                    <div class="display__option--btn">
+                        <button class="all__results" onclick="onSearch()">All Results</button>
+                    </div>
+                </div>
+                <select id="filter" onchange="filterWinners(event)">
+                <option value="" disabled selected>Sort By</option>
+                <option value="YEAR-ASCENDING">Year, Ascending</option>
+                <option value="YEAR-DESCENDING">Year, Descending</option>
+                <option value="FIRST NAME">Alphabetical, First Name</option>
+                <option value="LAST NAME">Alphabetical, Last Name</option>
+                <option value="SUBJECT">Alphabetical, Subject Matter</option>
+              </select>
+            </div>
+            <div class="prize-list">
+                <div id="demo" class="prize demo">
+                  <div class="prize-card__container">
+                    <h3 class="recipient list__item">Recipient Name</h3>
+                    <p  id="demo-para" class="list__item"><b>Category:</b>subject</p>
+                    <p class="list__item"><b>Year:</b>year</p>
+                    <p class="list__item"><b>Univeristy:</b>school</p>
+                    <p class="list__item"><b>Country of Origin:</b>born country</p>
+                    <p class="list__item"><b>Description:</b>what they do </p>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    </section>
+  </body>
+</html>
